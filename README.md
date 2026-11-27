@@ -1,12 +1,12 @@
 # gopmp (UEFI GOP Video Miniport)
 
-This is an experimental miniport driver for Windows 7 (can work on Vista too) x64 that allows it to display video output using framebuffers exposed for the UEFI Graphics Output Protocol (GOP). It's supposed to replace the *vga.sys* file Windows uses for VGA output.
+This is an experimental miniport driver for Windows 7 (partially tested to work on Vista too) x64 that allows it to display video output using framebuffers exposed for the UEFI Graphics Output Protocol (GOP). It's supposed to replace the *vga.sys* file Windows uses for VGA output.
 
 Although Windows 7 has support for UEFI boot, it does not make use of GOP for it's standard video drivers, which means that if you attempt to boot Windows 7 on, say a modern device that is either UEFI Class 3 and/or doesn't have a legacy VBIOS, chances are likely you'd just get stuck on the *Starting Windows* screen, due to it insisting on using VGA/VBE which is increasingly being dropped on modern systems.
 
 Several projects have been made by others to try & workaround this problem; one of them is [UefiSeven](https://github.com/manatails/uefiseven) (which I have never gotten to work on my systems, seems to only play well with Intel hardware from what I've seen), others are [VgaShim](https://github.com/davidcie/VgaShim) (which UefiSeven is based on, personally no success with this one either), as well as [Flashboot Pro](https://www.prime-expert.com/flashboot/) (paid, but probably the best option).
 
-<small>Side note: in the case that you get stuck on the *Starting Windows* screen (and the logo is still animating), Windows has actually still booted; it just still shows the *Starting Windows* screen because the VGA driver fails to initialize (lack of `int 10h` and VGA I/O ports), this can be proven by pressing ESC, Left, Enter in order (opens a confirmation message box asking to quit the installer) and your computer will actually restart, as the OS has responded to it.</small>
+###### Side note: in the case that you get stuck on the *Starting Windows* screen (and the logo is still animating), Windows has actually still booted; it just still shows the *Starting Windows* screen because the VGA driver fails to initialize (lack of `int 10h` and VGA I/O ports), this can be proven by pressing ESC, Left, Enter in order (opens a confirmation message box asking to quit the installer) and your computer will actually restart, as the OS has responded to it.
 
 ## How it works
 
