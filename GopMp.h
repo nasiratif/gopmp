@@ -1,6 +1,6 @@
 /*
 
-	UEFI GOP Miniport Driver v1.0.2.1
+	UEFI GOP Miniport Driver v1.0.3
 	Written by Nasir "Nassic" W. (@nasiratif on GitHub)
 	(C) 2026
 
@@ -60,10 +60,10 @@
 typedef struct
 {
 	PHYSICAL_ADDRESS FrameBufferBase;
-} GOP_DATA, * PGOP_DATA;
+} GOP_DATA, *PGOP_DATA;
 
 // Color palette that the Windows Boot Manager uses.
 // This is used during framebuffer data validation to ensure the framebuffer was really found
 extern const UINT32 GOP_BOOTMGR_COLORS[GOP_BOOTMGR_COLOR_COUNT];
 
-#endif
+#endif // _GOPMP_H_
