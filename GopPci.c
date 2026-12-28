@@ -11,10 +11,10 @@
 
 ULONG
 GopPciGetDeviceConfig(
-	ULONG BusNumber,
-	ULONG SlotNumber,
-	PVOID Buffer,
-	ULONG Length)
+	IN ULONG BusNumber,
+	IN ULONG SlotNumber,
+	OUT PVOID Buffer,
+	OUT ULONG Length)
 {
 	// VideoPortGetBusData is a thing, but not that it works.. apparently
 	// (it doesn't even let me specify a bus number)
@@ -24,10 +24,11 @@ GopPciGetDeviceConfig(
 
 BOOLEAN
 GopPciGetDeviceBars(
-	PPCI_COMMON_HEADER Header,
-	PULONG CurrentBar,
-	PPHYSICAL_ADDRESS BaseAddress,
-	PBOOLEAN IsIo)
+	IN PPCI_COMMON_HEADER Header,
+	IN OUT PULONG CurrentBar,
+	OUT PPHYSICAL_ADDRESS BaseAddress,
+	OUT PBOOLEAN IsIo,
+	OUT PBOOLEAN IsPrefetchable)
 {
 	if ((*CurrentBar) >= GOP_PCI_NUM_BARS)
 		return FALSE;
@@ -35,6 +36,7 @@ GopPciGetDeviceBars(
 	struct _PCI_HEADER_TYPE_0* Type0 = &Header->u.type0;
 
 	*IsIo = GOP_PCI_BAR_IS_IO(Type0->BaseAddresses[*CurrentBar]);
+	*IsPrefetchable = GOP_PCI_BAR_IS_PREFETCHABLE(Type0->BaseAddresses[*CurrentBar]);
 	if (*IsIo)
 	{
 		BaseAddress->QuadPart = Type0->BaseAddresses[(*CurrentBar)++] & 0xFFFFFFFC;

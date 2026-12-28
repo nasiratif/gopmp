@@ -22,28 +22,28 @@ const UINT32 GOP_BOOTMGR_COLORS[GOP_BOOTMGR_COLOR_COUNT] =
 // So we don't have any way of exposing multiple video modes.
 VOID
 GopGetAdapterMode(
-	PVIDEO_MODE_INFORMATION out)
+	OUT PVIDEO_MODE_INFORMATION Mode)
 {
-	out->Length = sizeof(*out);
-	out->ModeIndex = 0;
-	out->VisScreenWidth = GOP_MODE_WIDTH;
-	out->VisScreenHeight = GOP_MODE_HEIGHT;
-	out->ScreenStride = GOP_MODE_STRIDE;
-	out->NumberOfPlanes = 1;
-	out->BitsPerPlane = 32; // GOP is always 32bpp
-	out->Frequency = 60; // no way to actually retrieve this AFAIK, just using 60 as filler
-	out->XMillimeter = 512; // dunno if these millimeter fields are correct and dunno if it even matters
-	out->YMillimeter = 384;
-	out->NumberRedBits =
-	out->NumberGreenBits =
-	out->NumberBlueBits = 8;
-	out->RedMask = 0xFF0000;
-	out->GreenMask = 0x00FF00;
-	out->BlueMask = 0x0000FF; // I think PixelBlueGreenRedReserved8BitPerColor is always used by Windows
-	out->AttributeFlags = VIDEO_MODE_COLOR | VIDEO_MODE_GRAPHICS | VIDEO_MODE_NO_OFF_SCREEN;
-	out->VideoMemoryBitmapWidth = out->VisScreenWidth;
-	out->VideoMemoryBitmapHeight = out->VisScreenHeight;
-	out->DriverSpecificAttributeFlags = 0;
+	Mode->Length = sizeof(*Mode);
+	Mode->ModeIndex = 0;
+	Mode->VisScreenWidth = GOP_MODE_WIDTH;
+	Mode->VisScreenHeight = GOP_MODE_HEIGHT;
+	Mode->ScreenStride = GOP_MODE_STRIDE;
+	Mode->NumberOfPlanes = 1;
+	Mode->BitsPerPlane = 32; // GOP is always 32bpp
+	Mode->Frequency = 60; // no way to actually retrieve this AFAIK, just using 60 as filler
+	Mode->XMillimeter = 512; // dunno if these millimeter fields are correct and dunno if it even matters
+	Mode->YMillimeter = 384;
+	Mode->NumberRedBits =
+	Mode->NumberGreenBits =
+	Mode->NumberBlueBits = 8;
+	Mode->RedMask = 0xFF0000;
+	Mode->GreenMask = 0x00FF00;
+	Mode->BlueMask = 0x0000FF; // I think PixelBlueGreenRedReserved8BitPerColor is always used by Windows
+	Mode->AttributeFlags = VIDEO_MODE_COLOR | VIDEO_MODE_GRAPHICS | VIDEO_MODE_NO_OFF_SCREEN;
+	Mode->VideoMemoryBitmapWidth = Mode->VisScreenWidth;
+	Mode->VideoMemoryBitmapHeight = Mode->VisScreenHeight;
+	Mode->DriverSpecificAttributeFlags = 0;
 }
 
 VP_STATUS
@@ -63,7 +63,7 @@ GopFindAdapter(
 
 	PHYSICAL_ADDRESS BaseAddress;
 	ULONG CurrentBar;
-	BOOLEAN IsIo;
+	BOOLEAN IsIo, IsPrefetchable;
 
 	VIDEO_ACCESS_RANGE AccessRange;
 
@@ -101,9 +101,9 @@ GopFindAdapter(
 
 				CurrentBar = 0;
 				// Enumerate through 3 of the PCI BARs to locate a suitable physical address that might correspond to the GOP framebuffer:
-				while (GopPciGetDeviceBars(&PciHeader, &CurrentBar, &BaseAddress, &IsIo))
+				while (GopPciGetDeviceBars(&PciHeader, &CurrentBar, &BaseAddress, &IsIo, &IsPrefetchable))
 				{
-					if (IsIo) // we want a memory-mapped framebuffer, which I don't think would ever be in I/O space
+					if (IsIo || !IsPrefetchable) // we want a memory-mapped framebuffer, which I don't think would ever be in I/O space, and framebuffers would be prefetchable
 						continue;
 
 					// Check if this memory (all of it) is actually mappable.
@@ -359,8 +359,8 @@ GopResetHw(
 
 ULONG
 DriverEntry(
-	PVOID Context1,
-	PVOID Context2)
+	IN PVOID Context1,
+	IN PVOID Context2)
 {
 	VIDEO_HW_INITIALIZATION_DATA HwData;
 	VideoPortZeroMemory(&HwData, sizeof(HwData));

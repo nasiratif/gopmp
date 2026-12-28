@@ -13,7 +13,7 @@
 #include <ntddk.h> // GopPci.c needs to use functions that miniport.h doesn't provide
 #else
 #include <miniport.h>
-#endif
+#endif // _GOPPCI_C_
 
 // DEFINES:
 // -----
@@ -25,7 +25,8 @@
 #define GOP_PCI_BAR_MEMTYPE_IO 1
 #define GOP_PCI_BAR_BITS_32 0x0
 #define GOP_PCI_BAR_BITS_64 0x2
-#define GOP_PCI_BAR_IS_IO(baseAddr) ((baseAddr) & 0b1)
+#define GOP_PCI_BAR_IS_IO(baseAddr) (((baseAddr) & 0b1) != 0)
+#define GOP_PCI_BAR_IS_PREFETCHABLE(baseAddr) (((baseAddr) & 0b1000) != 0)
 #define GOP_PCI_GET_BAR_TYPE(baseAddr) ((baseAddr >> 1) & 0b11)
 // -----
 
@@ -33,21 +34,23 @@
 // Returns the number of bytes actually written to Buffer
 ULONG
 GopPciGetDeviceConfig(
-	ULONG BusNumber,
-	ULONG SlotNumber,
-	PVOID Buffer,
-	ULONG Length);
+	IN ULONG BusNumber,
+	IN ULONG SlotNumber,
+	OUT PVOID Buffer,
+	OUT ULONG Length);
 // Writes the full physical address of a BAR into BaseAddress
 // Header is obtained from PCI_COMMON_CONFIG
 // CurrentBar, on input, is a pointer to a ULONG containing the index of the BAR to retrieve,
 // on output it is set to the next BAR (given the function succeeds), allowing this function to be used iteratively
 // IsIo is written to determine whether the address is in I/O space or physical space
+// IsPrefetchable is set to TRUE if the BAR is marked prefetchable, otherwise FALSE
 // Returns TRUE if a BAR was successfully retrieved, otherwise FALSE
 BOOLEAN
 GopPciGetDeviceBars(
-	PPCI_COMMON_HEADER Header,
-	PULONG CurrentBar,
-	PPHYSICAL_ADDRESS BaseAddress,
-	PBOOLEAN IsIo);
+	IN PPCI_COMMON_HEADER Header,
+	IN OUT PULONG CurrentBar,
+	OUT PPHYSICAL_ADDRESS BaseAddress,
+	OUT PBOOLEAN IsIo,
+	OUT PBOOLEAN IsPrefetchable);
 
-#endif
+#endif // _GOPPCI_H_
