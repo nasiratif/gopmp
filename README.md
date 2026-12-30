@@ -60,12 +60,11 @@ Note that once you've installed Windows you will have to replace *vga.sys* again
 This driver is also (somewhat) compatible with Windows Vista. Unfortunately there you won't see the startup screen, though, that presumably is still trying to use legacy VGA, however after the OS loads the driver does kick in. I'm yet to test if it works correctly after Vista is actually installed..
 
 ## License/Contributing
-The source code is available; do whatever you want with it! Just don't be naughty and claim you were the original author of the code.
+The source code is available; do whatever you want with it! Although I am releasing this in the public domain, I'd like it if you just don't be naughty and claim you were the original author of the code.
 
 Contributions are appreciated, especially if you figure out a better & more reliable way to locate the framebuffer rather than the brute-force method I decided to use. Just be sure to stick to WDM code conventions.
 
 ## Credits
-
 - The community at [My Digital Life](https://forums.mydigitallife.net/threads/windows-7-uefi-gop-driver.90687/) for help testing this on various hardware
 - The [ReactOS](https://github.com/reactos/reactos) project for showing me how a video miniport is made
 - [OSDev.org](https://wiki.osdev.org/PCI) for teaching me how PCI works
