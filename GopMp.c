@@ -100,7 +100,7 @@ GopFindAdapter(
 					continue;
 
 				CurrentBar = 0;
-				// Enumerate through 3 of the PCI BARs to locate a suitable physical address that might correspond to the GOP framebuffer:
+				// Enumerate through all PCI BARs to locate a suitable physical address that might correspond to the GOP framebuffer:
 				while (GopPciGetDeviceBars(&PciHeader, &CurrentBar, &BaseAddress, &IsIo, &IsPrefetchable))
 				{
 					if (IsIo || !IsPrefetchable) // we want a memory-mapped framebuffer, which I don't think would ever be in I/O space, and framebuffers would be prefetchable

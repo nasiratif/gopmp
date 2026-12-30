@@ -30,7 +30,7 @@ GopPciGetDeviceBars(
 	OUT PBOOLEAN IsIo,
 	OUT PBOOLEAN IsPrefetchable)
 {
-	if ((*CurrentBar) >= GOP_PCI_NUM_BARS)
+	if ((*CurrentBar) >= GOP_PCI_MAX_BARS)
 		return FALSE;
 
 	struct _PCI_HEADER_TYPE_0* Type0 = &Header->u.type0;
@@ -52,7 +52,7 @@ GopPciGetDeviceBars(
 		}
 		case GOP_PCI_BAR_BITS_64:
 		{
-			if (*CurrentBar + 1 >= GOP_PCI_NUM_BARS)
+			if (*CurrentBar + 1 >= GOP_PCI_MAX_BARS)
 				return FALSE; // somehow
 
 			BaseAddress->QuadPart = ((ULONGLONG)Type0->BaseAddresses[*CurrentBar] & 0xFFFFFFF0) + (((ULONGLONG)Type0->BaseAddresses[(*CurrentBar) + 1] & 0xFFFFFFFF) << 32);

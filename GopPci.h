@@ -19,8 +19,8 @@
 // -----
 // PCIe allows more but I'm not really expecting that much on any system
 #define GOP_PCI_MAX_BUS 256
-// Number of bars that a GPU would typically have
-#define GOP_PCI_NUM_BARS 3
+// Number of BARs in a PCI device header
+#define GOP_PCI_MAX_BARS 6
 #define GOP_PCI_BAR_MEMTYPE_MEMORY 0
 #define GOP_PCI_BAR_MEMTYPE_IO 1
 #define GOP_PCI_BAR_BITS_32 0x0

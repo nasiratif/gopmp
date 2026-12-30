@@ -1,6 +1,6 @@
 /*
 
-	UEFI GOP Miniport Driver v1.0.3
+	UEFI GOP Miniport Driver v1.0.4
 	Written by Nasir "Nassic" W. (@nasiratif on GitHub)
 	(C) 2026
 
